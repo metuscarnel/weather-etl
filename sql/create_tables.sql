@@ -30,3 +30,10 @@ CREATE TABLE weather_observations (
     CONSTRAINT unique_city_observation_time
         UNIQUE (city_id, observation_time)
 );
+
+CREATE TABLE weather_rejections (
+    id SERIAL PRIMARY KEY,
+    city VARCHAR(100) NOT NULL,
+    error_message TEXT NOT NULL,
+    rejected_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)

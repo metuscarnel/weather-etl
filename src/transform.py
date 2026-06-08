@@ -15,3 +15,25 @@ def transform_weather_data(raw_data):
         "sunset": datetime.fromtimestamp(raw_data["sys"]["sunset"]),
         "observation_time": datetime.fromtimestamp(raw_data["dt"]),
     }
+def valide_weather_data(data):
+    if data["temperature"] is None:
+
+        raise ValueError("Temperature is missing")
+
+    if not (-100 <= data["temperature"] <= 70):
+
+        raise ValueError(
+
+            f"Invalid temperature: {data['temperature']}"
+
+        )
+
+    if not (0 <= data["humidity"] <= 100):
+
+        raise ValueError(
+
+            f"Invalid humidity: {data['humidity']}"
+
+        )
+
+    return data

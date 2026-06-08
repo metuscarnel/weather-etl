@@ -68,4 +68,27 @@ def insert_weather_observation(data):
     conn.commit()
     cursor.close()
     conn.close()
-    
+
+
+def insert_weather_rejection(city, error_message):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute(
+            """
+            INSERT INTO weather_rejections (city, error_message)
+            VALUES (%s, %s);
+            """,
+            (city, error_message)
+        )
+
+        conn.commit()
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        cursor.close()
+        conn.close()
